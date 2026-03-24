@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message for You 💖</title>
+    <style>
+        body {
+            background: #ffe6f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        .box {
+            background: #fff0f5;
+            border: 3px solid #ff99cc;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 600px;
+            box-shadow: 0 0 20px rgba(255, 153, 204, 0.5);
+            margin: 10px;
+        }
+        h1 { color: #ff3399; }
+        p { font-size: 20px; color: #cc0066; line-height: 1.5; }
+        input[type="text"] {
+            padding: 10px;
+            border-radius: 10px;
+            border: 2px solid #ff99cc;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: none;
+            background: #ff3399;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover { background: #cc0066; }
+    </style>
+</head>
+<body>
+    <!-- Password Entry Box -->
+    <div class="box" id="password-box">
+        <h1>Enter Password to See My Message 💖</h1>
+        <input type="text" id="passwordInput" placeholder="Enter password here">
+        <br>
+        <button onclick="checkPassword()">Submit</button>
+        <br>
+        <button onclick="showQuestion()">Need a hint?</button>
+    </div>
+
+    <!-- Optional Question Box -->
+    <div class="box" id="question-box" style="display:none;">
+        <h1>Hint Question 💡</h1>
+        <p>When did we start dating?</p>
+        <input type="text" id="questionAnswer" placeholder="Type your answer here">
+        <br>
+        <button onclick="checkQuestion()">Submit Answer</button>
+    </div>
+
+    <!-- Message Box -->
+    <div class="box" id="message-box" style="display:none;">
+        <h1>Hey Beautiful! 💖</h1>
+        <p>
+            You’re so cute! You have a pretty smile, a cute laugh, and adorable eyes.  
+            Your voice is amazing and you make me happy just by letting me talk to you.  
+            I’m so lucky to be dating you or even just to talk to you.  
+            Please never leave me or cheat on me. ❤️
+        </p>
+    </div>
+
+    <script>
+        const correctPassword = "beer dog and pinky";
+        const correctDates = [
+            "december 5", "dec 5", "12/5", "12/5/2025", "05/12/2025", "5 december", "5 dec"
+        ];
+
+        function showQuestion() {
+            document.getElementById("question-box").style.display = "block";
+        }
+
+        function checkQuestion() {
+            const answer = document.getElementById("questionAnswer").value.trim().toLowerCase();
+            if(correctDates.includes(answer)) {
+                alert("Correct! The password is: " + correctPassword);
+                document.getElementById("question-box").style.display = "none";
+            } else {
+                alert("Hmm, try again! 💖");
+            }
+        }
+
+        function checkPassword() {
+            const input = document.getElementById("passwordInput").value.trim().toLowerCase();
+            if(input === correctPassword) {
+                document.getElementById("password-box").style.display = "none";
+                document.getElementById("message-box").style.display = "block";
+            } else {
+                alert("Wrong password! Try again 💖");
+            }
+        }
+    </script>
+</body>
+</html>
